@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pgwitness"
+dynamic = ["version"]
+description = "Finds Postgres indexes that give wrong answers."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "rishbCLN" }]
+keywords = ["postgres", "postgresql", "index", "testing", "fuzzing", "corruption"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Database",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = ["psycopg2-binary>=2.9.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-xdist>=3", "ruff>=0.12"]
+
+[project.urls]
+Homepage = "https://github.com/rishbCLN/pgwitness"
+Issues = "https://github.com/rishbCLN/pgwitness/issues"
+
+[project.scripts]
+pgwitness = "pgwitness.cli:main"
+
+[tool.hatch.version]
+path = "src/pgwitness/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pgwitness"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+markers = ["docker: starts a real Postgres server"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B905"]

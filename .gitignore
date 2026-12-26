@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.cache/
+.venv/
+dist/
+.ruff_cache/
+# Unreported bugs stay on this computer until someone decides to share them.
+findings/
